@@ -47,7 +47,12 @@ class TestStockRowExpenseAccount(IntegrationTestCase):
 
 	def test_the_account_is_a_column_and_the_grid_fits(self):
 		install.show_stock_row_expense_account()
+		install.show_stock_row_expense_account()  # every migrate: the same grid
 		meta = frappe.get_meta(install.STOCK_ROW)
-		self.assertTrue(meta.get_field("expense_account").in_list_view)
-		width = sum(install._grid_width(df) for df in meta.fields if df.in_list_view)
-		self.assertLessEqual(width, install.GRID_COLUMNS)
+		df = meta.get_field("expense_account")
+		self.assertEqual((df.in_list_view, df.columns), (1, 2))
+		self.assertFalse(df.hidden)
+		shown = [d for d in meta.fields if d.in_list_view]
+		self.assertLessEqual(sum(install._grid_width(d) for d in shown), install.GRID_COLUMNS)
+		# What the grid needs to issue stock stays in it.
+		self.assertTrue({"item_code", "qty", "expense_account"} <= {d.fieldname for d in shown})

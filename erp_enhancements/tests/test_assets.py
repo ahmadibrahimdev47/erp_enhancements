@@ -67,7 +67,7 @@ class TestFont(UnitTestCase):
 		for url in urls:
 			self.assertTrue(url.startswith(f"/assets/{APP}/fonts/"), url)
 		self.assertNotIn("googleapis", css)
-		self.assertIn("html[lang=\"ar\"] body{font-family:'Almarai'", css)
+		self.assertIn("body, html[lang=\"ar\"] body{font-family:'Almarai'", css)
 
 
 class TestTranslations(UnitTestCase):
