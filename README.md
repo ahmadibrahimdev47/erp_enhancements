@@ -5,6 +5,7 @@ General improvements for Frappe and ERPNext v16, for any business that works in 
 - **Almarai font**, served by the app itself (never from Google Fonts), for every desk page in every language. A machine with no internet still shows it.
 - **Arabic wording of core strings** (`erp_enhancements/translations/ar.csv`): Frappe, ERPNext, HRMS and Insights texts in Modern Standard Arabic, in one glossary (a document is posted «ترحيل», a user is «المستخدم», a role «الدور»).
   For a short list of texts (`OVERRIDE` in `setup/translations.py`), an app installed later that words them otherwise does not win: the app writes a site Translation record with its own wording, and leaves alone any record a user wrote or edited.
+- **Right to left**: pages with a chart no longer get a huge horizontal scrollbar (the charts' hidden text-measuring box is moved off the scrolling side).
 - **Narrow screens**: under 992 px the page buttons Frappe hides under "..." show as a second, scrollable header row; on phones the page title gets a menu icon.
 - **Stock Entry**: a row's Difference Account («حساب الفرق») is a column of the items grid, which stays within Frappe's 10 columns.
 - **Accounting sidebar**: Accounts Payable Summary right after Accounts Payable, Accounts Receivable Summary right after Accounts Receivable.

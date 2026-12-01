@@ -6,6 +6,11 @@
 /* Every language reads in Almarai (it has Latin letters too); the Arabic rule outranks other apps' plain body rules. */
 body, html[lang="ar"] body{font-family:'Almarai',Tahoma,'Segoe UI','Noto Sans Arabic',Arial,sans-serif !important}
 
+/* Right to left: the hidden box the charts measure text in sits at left:-9999px under <body>. In an
+   RTL page that side scrolls, so every page with a chart grew a 11,000px horizontal scrollbar.
+   Moved to the other side in RTL only; its size, and so the measuring, does not change. */
+html[dir="rtl"] body > div[style*="left: -9999px"][style*="visibility: hidden"] { left: auto !important; right: -9999px !important; }
+
 /* Narrow screens (phones and tablets, under 992px): Frappe hides every page/form button
    (".custom-actions.hidden-md") and lists it only under the "..." menu, so people on tablets could
    not find them. Show the buttons as a second, scrollable header row. */
