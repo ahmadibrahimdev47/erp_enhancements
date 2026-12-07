@@ -81,6 +81,12 @@ class TestTranslations(UnitTestCase):
 			with self.subTest(app=app):
 				self.assertEqual(sorted(mine & set(keys(app))), [])
 
+	def test_party_is_never_a_political_party(self):
+		# ERPNext's Arabic turns the accounting "Party" into «حزب»; this file words every such text «الطرف».
+		from frappe.translate import get_all_translations
+
+		self.assertEqual(sorted(k for k, v in get_all_translations("ar").items() if "حزب" in v), [])
+
 	def test_every_override_is_translated_here(self):
 		mine = keys(APP)
 		self.assertEqual([k for k in OVERRIDE if k not in mine], [])
