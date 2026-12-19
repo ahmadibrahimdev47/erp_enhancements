@@ -4,6 +4,7 @@ bench --site <test site> run-tests --app erp_enhancements --module erp_enhanceme
 """
 
 import csv
+import hashlib
 import os
 import re
 
@@ -59,9 +60,12 @@ class TestFont(UnitTestCase):
 					self.assertEqual(f.read(4), b"\x00\x01\x00\x00", "not a TrueType font")
 
 	def test_the_css_points_at_those_files_and_never_at_google(self):
-		self.assertEqual(hooks.app_include_css, f"/assets/{APP}/css/{APP}.css")
-		with open(public("css", f"{APP}.css"), encoding="utf-8") as f:
-			css = f.read()
+		with open(public("css", f"{APP}.css"), "rb") as f:
+			raw = f.read()
+		# Linked with a hash of its content, so a browser drops an old copy after an update.
+		version = hashlib.md5(raw, usedforsecurity=False).hexdigest()[:10]
+		self.assertEqual(hooks.app_include_css, f"/assets/{APP}/css/{APP}.css?v={version}")
+		css = raw.decode("utf-8")
 		urls = re.findall(r"url\('(/assets/[^']+\.ttf)'\)", css)
 		self.assertEqual(sorted(u.rsplit("/", 1)[1] for u in urls), sorted(FONTS))
 		for url in urls:
