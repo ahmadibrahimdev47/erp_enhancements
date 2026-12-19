@@ -30,6 +30,8 @@ OVERRIDE = (
 	"Employment", "Reports to", "Emergency Contact Name", "Personal Email",
 	# Users and roles: a user is «المستخدم», a role «الدور», a User Permission a «قيد».
 	"User", "Add User", "Role", "Roles", "Role Profile", "Role Permissions Manager", "User Permission", "User Permissions",
+	# The search popup and link tooltips: opening something is «فتح», never the state «مفتوحة».
+	"Open {0}", "Set as Open",
 )
 
 
