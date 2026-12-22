@@ -1466,7 +1466,7 @@
 "Primary Party","الطرف الأساسي",""
 "Row {0}: Party / Account does not match with {1} / {2} in {3} {4}","الصف {0}: الطرف / الحساب لا يتطابق مع {1} / {2} في {3} {4}",""
 "Trial Balance for Party","ميزان المراجعة حسب الطرف",""
-"The stock for the item {0} in the {1} warehouse was negative on the {2}. You should create a positive entry {3} before the date {4} and time {5} to post the correct valuation rate. For more details, please read the <a href='https://docs.erpnext.com/docs/user/manual/en/stock-adjustment-cogs-with-negative-stock'>documentation<a>.","تنبيه: خرج من الصنف {0} في المخزن {1} قبل تسجيل دخوله، فصار رصيده بالسالب يوم {2}. هذا القيد ({3}) غطّى العجز، وتكلفة ما خرج أثناء العجز حُسبت تقديريًا. لا يلزمك إجراء الآن.",""
+"The stock for the item {0} in the {1} warehouse was negative on the {2}. You should create a positive entry {3} before the date {4} and time {5} to post the correct valuation rate. For more details, please read the <a href='https://docs.erpnext.com/docs/user/manual/en/stock-adjustment-cogs-with-negative-stock'>documentation<a>.","تنبيه: كان رصيد الصنف {0} في المخزن {1} بالسالب يوم {2}: خرج منه أكثر مما سُجّل دخوله، فحُسبت تكلفة ما خرج أثناء العجز تقديريًا. راجع رصيده بعد هذا القيد ({3})، فإن بقي بالسالب فهناك وارد لم يُسجَّل: سجّله بتاريخ يسبق {4} الساعة {5}.",""
 "Warning on Negative Stock","تنبيه: رصيد سالب سابق",""
 "Open {0}","فتح {0}",""
 "Set as Open","تعيين كمفتوح",""
