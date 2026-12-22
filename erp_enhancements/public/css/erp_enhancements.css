@@ -36,3 +36,34 @@ html[dir="rtl"] body > div[style*="left: -9999px"][style*="visibility: hidden"] 
 		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3C/svg%3E") center / contain no-repeat;
 	}
 }
+
+/* Readable report tables (public/js/report_view.js; only where ERP Enhancements Settings turns them on). */
+.datatable.ee-report { --ee-report-shadow: rgba(15, 23, 42, .14); --ee-report-high: #dcf3e4; --ee-report-low: #fdebd3; }
+[data-theme="dark"] .datatable.ee-report { --ee-report-shadow: rgba(0, 0, 0, .5); --ee-report-high: #1d3f2c; --ee-report-low: #4a3418; }
+.datatable.ee-report .dt-row { min-width: max-content; }
+/* Headers in full: on two lines when long, every header as tall as the tallest. */
+.datatable.ee-report .dt-row-header { height: auto; }
+.datatable.ee-report .dt-row-header .dt-cell { height: auto !important; }
+.datatable.ee-report .dt-row-header .dt-cell__content { display: flex; align-items: center; white-space: normal; line-height: 1.35; min-height: 35px; overflow-wrap: anywhere; font-weight: 700; }
+/* Right to left: the column menu's arrow and the resize handle go to the column's end, off its title. */
+.datatable.ee-report[dir="rtl"] .dt-row-header .dt-cell__content { padding-right: var(--dt-spacer-2); padding-left: var(--dt-spacer-3); }
+.datatable.ee-report[dir="rtl"] .dt-dropdown { right: auto; left: 4px; }
+.datatable.ee-report[dir="rtl"] .dt-cell__resize-handle { right: unset !important; left: -3px !important; }
+/* A code or an e-mail reads from its own beginning, and is cut at its end when it is long. */
+.datatable.ee-report[dir="rtl"] .dt-scrollable .dt-cell__content { unicode-bidi: plaintext; }
+/* The highest and the lowest period of each row. */
+.datatable.ee-report .dt-cell:has(.ee-high) { background-color: var(--ee-report-high); }
+.datatable.ee-report .dt-cell:has(.ee-low) { background-color: var(--ee-report-low); }
+.datatable.ee-report.ee-wide .dt-scrollable .dt-cell { cursor: grab; }
+.datatable.ee-report.ee-dragging .dt-cell, .datatable.ee-report.ee-dragging a { cursor: grabbing !important; }
+
+.ee-report-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 15px 8px; }
+.ee-report-bar .ee-space { flex: 1 1 0; }
+.ee-report-bar .ee-kinds .btn.active { background: var(--btn-primary, var(--primary)); color: var(--neutral, #fff); }
+.ee-report-bar:has(+ .report-wrapper[style*="display: none"]) { display: none; }
+
+/* The table's own scroll bar, at the bottom of the window while the table's end is further down. */
+.ee-report-scroll { position: fixed; bottom: 0; z-index: 6; height: 16px; overflow-x: auto; overflow-y: hidden; visibility: hidden; background: var(--fg-color); border-top: 1px solid var(--border-color); }
+.ee-report-scroll > div { height: 1px; }
+.ee-report-scroll.ee-on { visibility: visible; }
+@media (max-width: 767.98px) { .ee-report-scroll { bottom: var(--desk-mobile-nav-height, 0); } }

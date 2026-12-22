@@ -26,6 +26,11 @@ def _versioned(path):
 # desk fixes for narrow screens.
 app_include_css = _versioned("/assets/erp_enhancements/css/erp_enhancements.css")
 
+# Readable report tables: extends the table class Frappe exposes for customizing (window.DataTable), and
+# only where ERP Enhancements Settings turns it on.
+app_include_js = _versioned("/assets/erp_enhancements/js/report_view.js")
+extend_bootinfo = "erp_enhancements.boot.extend_bootinfo"
+
 # Design rules (see README):
 # - No override_doctype_class, no override_whitelisted_methods, no monkey patches, no core edits.
 # - Only generic changes: anything about one business belongs in that business's app.

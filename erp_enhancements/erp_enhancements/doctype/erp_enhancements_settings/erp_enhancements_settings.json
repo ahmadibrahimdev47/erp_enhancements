@@ -1,0 +1,47 @@
+{
+ "actions": [],
+ "creation": "2026-12-22 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "reports_section",
+  "readable_report_tables"
+ ],
+ "fields": [
+  {
+   "fieldname": "reports_section",
+   "fieldtype": "Section Break",
+   "label": "Reports"
+  },
+  {
+   "default": "0",
+   "description": "Report headers show in full, columns are as wide as their text, the first column stays in place while scrolling sideways, and empty or repeated columns are not shown. Figures, export and print do not change. Each user can go back to the standard table from the report itself. Reload the page after changing this.",
+   "fieldname": "readable_report_tables",
+   "fieldtype": "Check",
+   "label": "Readable Report Tables"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-22 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "ERP Enhancements",
+ "name": "ERP Enhancements Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

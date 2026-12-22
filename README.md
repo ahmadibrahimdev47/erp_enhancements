@@ -8,6 +8,10 @@ General improvements for Frappe and ERPNext v16, for any business that works in 
 - **Right to left**: pages with a chart no longer get a huge horizontal scrollbar (the charts' hidden text-measuring box is moved off the scrolling side).
 - **Narrow screens**: under 992 px the page buttons Frappe hides under "..." show as a second, scrollable header row; on phones the page title gets a menu icon.
 - **Stock Entry**: a row's Difference Account («حساب الفرق») is a column of the items grid, which stays within Frappe's 10 columns.
+- **Readable report tables** (off by default: ERP Enhancements Settings > Readable Report Tables), for every query and script report: headers in full on two lines, columns as wide as their text, the first column in place while scrolling sideways, a sideways scroll bar always in reach, dragging the table, and empty or repeated columns not shown (one press shows them).
+  Reports with quantity and amount for each month show one of them at a time, keep the total in view and mark each row's highest and lowest month. Figures, export and print do not change, and each user can go back to the standard table from the report.
+  In a right to left language texts start on the right under their title, codes and e-mails read from their own beginning, and a minus stays in front of its number.
+  It extends `window.DataTable`, the class Frappe exposes for customizing report tables (`public/js/report_view.js`). Report Builder lists keep Frappe's table.
 - **Accounting sidebar**: Accounts Payable Summary right after Accounts Payable, Accounts Receivable Summary right after Accounts Receivable.
 
 ### Requirements
@@ -35,6 +39,10 @@ An app that needs it lists it in its `required_apps`, so bench installs it first
 
 ```bash
 bench --site <test site> run-tests --app erp_enhancements
+```
+
+```bash
+node apps/erp_enhancements/erp_enhancements/tests/js/test_report_view.js
 ```
 
 The tests that write need `allow_tests` in the site config.
