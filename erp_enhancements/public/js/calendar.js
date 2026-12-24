@@ -4,14 +4,25 @@
 // How: a mark on the page that the style of this app answers to (public/css/erp_enhancements.css). The clock
 // of a date and time field stays left to right, as a time is written.
 //
-// ERP Enhancements Settings turns it off; other languages see no change.
+// ERP Enhancements Settings turns it off; other languages see no change. The names of the days and the months
+// Frappe misspells in Arabic are put right either way.
 (function (root) {
 	"use strict";
 
 	const boot = (root.frappe && root.frappe.boot) || {};
-	const on = boot.erp_enhancements && Number(boot.erp_enhancements.rtl_calendar);
 	const language = String(boot.lang || (boot.user && boot.user.language) || "");
-	if (!on || !/^ar\b/i.test(language)) return;
+	if (!/^ar\b/i.test(language)) return;
+
+	// The words the calendar is given for each language: a list that is open to change. Only the misspelled
+	// ones, so a word Frappe rights itself stays its own.
+	const RIGHT_NAMES = { "الأثنين": "الاثنين", "الجمعه": "الجمعة", "اكتوبر": "أكتوبر" };
+	const picker = root.$ && root.$.fn && root.$.fn.datepicker;
+	const arabic = picker && picker.language && picker.language.ar;
+	for (const list of ["days", "daysShort", "daysMin", "months", "monthsShort"]) {
+		if (arabic && Array.isArray(arabic[list])) arabic[list] = arabic[list].map((name) => RIGHT_NAMES[name] || name);
+	}
+
+	if (!boot.erp_enhancements || !Number(boot.erp_enhancements.rtl_calendar)) return;
 	root.document.documentElement.setAttribute("data-ee-calendar", "rtl");
 
 	// A date range is walked with the arrow keys too, and its left arrow is the day before. That day is on the

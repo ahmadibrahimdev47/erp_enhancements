@@ -68,6 +68,11 @@ html[dir="rtl"] body > div[style*="left: -9999px"][style*="visibility: hidden"] 
 .ee-report-scroll.ee-on { visibility: visible; }
 @media (max-width: 767.98px) { .ee-report-scroll { bottom: var(--desk-mobile-nav-height, 0); } }
 
+/* Arabic names of the days are whole words, and touched each other in a calendar made for two letters: a little
+   more width, and a little smaller. Not where the calendar takes the width of its place (a sheet, a popover). */
+html[lang="ar"] .datepickers-container .datepicker { width: 280px; }
+html[lang="ar"] .datepickers-container .datepicker--day-name { font-size: 10.5px; white-space: nowrap; }
+
 /* The calendar of the date fields right to left (public/js/calendar.js puts the mark: in Arabic, unless ERP
    Enhancements Settings turns it off). Frappe keeps it left to right, so what its style says of the sides turns
    round here; where the calendar opens does not change. */

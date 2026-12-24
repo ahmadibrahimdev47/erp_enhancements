@@ -11,12 +11,13 @@ const vm = require("node:vm");
 const SOURCE = fs.readFileSync(path.join(__dirname, "../../public/js/calendar.js"), "utf8");
 const STYLE = fs.readFileSync(path.join(__dirname, "../../public/css/erp_enhancements.css"), "utf8");
 
-function page(boot, opts) {
+function page(boot, opts, words) {
 	const marks = {};
 	const on = {};
 	const told = [];
 	const $ = () => ({ data: () => opts && { opts }, triggerHandler: (e) => told.push([e.type, e.which, !!e.ctrlKey]) });
 	$.Event = (type, more) => ({ type, ...more });
+	if (words) $.fn = { datepicker: { language: words } };
 	const window = {
 		$,
 		frappe: { boot },
@@ -42,6 +43,22 @@ test("in Arabic, and where it is not turned off", () => {
 	}
 });
 
+test("the misspelled names are put right, whatever the setting", () => {
+	const words = () => ({
+		ar: { days: ["الأحد", "الأثنين", "الجمعه"], daysMin: ["الأثنين", "الجمعة"], months: ["سبتمبر", "اكتوبر"], today: "اليوم" },
+		en: { days: ["Sunday"] },
+	});
+	const after = (boot) => {
+		const w = words();
+		page(boot, null, w);
+		return JSON.parse(JSON.stringify(w));
+	};
+	const right = { ...words(), ar: { days: ["الأحد", "الاثنين", "الجمعة"], daysMin: ["الاثنين", "الجمعة"], months: ["سبتمبر", "أكتوبر"], today: "اليوم" } };
+	assert.deepEqual(after({ ...ON, lang: "ar" }), right);
+	assert.deepEqual(after({ erp_enhancements: { rtl_calendar: 0 }, lang: "ar" }), right);
+	assert.deepEqual(after({ ...ON, lang: "en" }), words());
+});
+
 test("the left arrow is the day on the left, in a calendar that is walked with the arrows", () => {
 	const range = page({ ...ON, lang: "ar" }, { keyboardNav: true });
 	assert.equal(range.press("keydown", 37), true);
@@ -59,8 +76,11 @@ test("the left arrow is the day on the left, in a calendar that is walked with t
 	assert.equal(page({ ...ON, lang: "en" }, { keyboardNav: true }).press("keydown", 37), false);
 });
 
-test("no rule of the calendar reaches a page without the mark", () => {
+test("no rule of the calendar reaches another language, nor turns it without the mark", () => {
 	const rules = STYLE.split("\n").filter((line) => line.includes(".datepicker"));
 	assert.ok(rules.length >= 7);
-	for (const rule of rules) assert.ok(rule.startsWith('html[data-ee-calendar="rtl"] '), rule);
+	for (const rule of rules) {
+		if (rule.startsWith('html[lang="ar"] ')) assert.doesNotMatch(rule, /direction|scaleX/);
+		else assert.ok(rule.startsWith('html[data-ee-calendar="rtl"] '), rule);
+	}
 });

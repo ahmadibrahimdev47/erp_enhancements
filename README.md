@@ -8,6 +8,7 @@ General improvements for Frappe and ERPNext v16, for any business that works in 
 - **Right to left**: pages with a chart no longer get a huge horizontal scrollbar (the charts' hidden text-measuring box is moved off the scrolling side).
 - **Right to left calendar** (on by default: ERP Enhancements Settings > Right to Left Calendar), for users whose language is Arabic: the calendar of every date, date and time and date range field reads from the right, the first day of the week on the right, with its months, years and arrows. The clock stays left to right, and where the calendar opens does not change.
   It is a style on Frappe's own calendar (`public/js/calendar.js` only marks the page and turns the arrow keys of a date range).
+  With the setting off too, the names Frappe misspells in Arabic are put right («الاثنين», «الجمعة», «أكتوبر»), and the names of the days no longer touch.
 - **Narrow screens**: under 992 px the page buttons Frappe hides under "..." show as a second, scrollable header row; on phones the page title gets a menu icon.
 - **Stock Entry**: a row's Difference Account («حساب الفرق») is a column of the items grid, which stays within Frappe's 10 columns.
 - **Readable report tables** (off by default: ERP Enhancements Settings > Readable Report Tables), for every query and script report: headers in full on two lines, columns as wide as their text, the first column in place while scrolling sideways, a sideways scroll bar always in reach, dragging the table, and empty or repeated columns not shown (one press shows them).
