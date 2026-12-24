@@ -7,7 +7,8 @@
 // data, its export and its print are not touched: a column out of the way is only not drawn.
 //
 // Off unless the site turns it on (ERP Enhancements Settings), and each user can go back to the
-// standard table from the bar above any report.
+// standard table from the bar above any report. When anything here fails, as after an update of Frappe that
+// changes its table, the report opens in Frappe's own table by itself, with one line in the console.
 (function (root) {
 	"use strict";
 
@@ -200,6 +201,19 @@
 		return page && page.$report && page.$report[0] === wrapper ? page : null;
 	}
 
+	/** The reports whose readable table failed since the page was opened: they stay in Frappe's own. */
+	const failed = new Set();
+	/** The layout of the table being built now, to clear what it left when it fails half way. */
+	let building = null;
+
+	function note_failure(page, error) {
+		failed.add(page.report_name);
+		console.warn(`erp_enhancements: the readable table failed in "${page.report_name}", Frappe's own is shown.`, error);
+	}
+
+	/** Every step the table or the window takes into the layout, so a failure in one never closes the report. */
+	const STEPS = ["plan", "place", "move_pins", "sync_scroll_bar", "show_scroll_bar", "redraw", "ask_columns"];
+
 	class ReportTable extends Standard {
 		// Called by the parent's constructor, before the first draw.
 		initializeComponents() {
@@ -212,6 +226,8 @@
 		constructor(table, page) {
 			this.table = table;
 			this.page = page;
+			building = this;
+			this.guard_steps();
 			this.rtl = table.options.direction === "rtl";
 			this.body = table.bodyScrollable;
 			this.pins = [];
@@ -227,6 +243,41 @@
 			table.on("onDestroy", () => this.destroy());
 		}
 
+		/** While the table is built a failure goes up to who builds it; after that the page changes tables. */
+		guard_steps() {
+			for (const name of STEPS) {
+				const own = this[name];
+				this[name] = (...args) => {
+					if (this.off) return;
+					try {
+						return own.apply(this, args);
+					} catch (error) {
+						if (building === this) throw error;
+						this.give_up(error);
+					}
+				};
+			}
+		}
+
+		give_up(error) {
+			if (this.off) return;
+			this.off = true;
+			note_failure(this.page, error);
+			// The page may be in the middle of drawing this table: it changes once that is over.
+			setTimeout(() => {
+				if (this.page.datatable !== this.table) return;
+				rebuild(this.page);
+			});
+		}
+
+		/** Rows, and none of them drawn: the table is of no use though nothing was thrown. */
+		check_drawn() {
+			setTimeout(() => {
+				if (this.off || !this.body.isConnected || !this.body.clientHeight || this.page.datatable !== this.table) return;
+				if (this.rows && this.rows.length && !this.table.datatableWrapper.querySelector(".dt-cell")) this.give_up(new Error("no cell drawn"));
+			}, 1500);
+		}
+
 		get prefs() {
 			return store.get(this.page.report_name);
 		}
@@ -240,6 +291,7 @@
 			const { datamanager, style, bodyRenderer, cellmanager } = this.table;
 			const after = (part, name, then) => {
 				const own = part[name];
+				if (typeof own !== "function") throw new Error(`no ${name}`);
 				part[name] = function (...args) {
 					const result = own.apply(part, args);
 					then(result);
@@ -347,12 +399,19 @@
 			const signs = this.rtl && NUMERIC.includes(col.fieldtype);
 			if (!own || (!series && !trims && !signs)) return;
 			col.format = (value, row, column, data, filter) => {
-				let html = own(value, row, column, data, filter);
-				if (typeof html !== "string") return html;
-				if (trims) html = this.without_needless_decimals(html, value, col);
-				if (signs && value < 0) html = keep_minus_in_front(html);
-				const mark = series && data && this.mark(series, data, value);
-				return mark ? `<span class="ee-mark ee-${mark}"></span>${html}` : html;
+				const html = own(value, row, column, data, filter);
+				if (typeof html !== "string" || this.off) return html;
+				try {
+					let better = html;
+					if (trims) better = this.without_needless_decimals(better, value, col);
+					if (signs && value < 0) better = keep_minus_in_front(better);
+					const mark = series && data && this.mark(series, data, value);
+					return mark ? `<span class="ee-mark ee-${mark}"></span>${better}` : better;
+				} catch (error) {
+					if (building === this) throw error;
+					this.give_up(error);
+					return html;
+				}
 			};
 		}
 
@@ -663,11 +722,13 @@
 		}
 
 		destroy() {
-			this.observer.disconnect();
-			this.resized.disconnect();
-			window.removeEventListener("mousemove", this.on_move, true);
-			window.removeEventListener("mouseup", this.on_up, true);
-			this.$scroll.remove();
+			this.off = true;
+			// Built half way, some of these are not there.
+			if (this.observer) this.observer.disconnect();
+			if (this.resized) this.resized.disconnect();
+			if (this.on_move) window.removeEventListener("mousemove", this.on_move, true);
+			if (this.on_up) window.removeEventListener("mouseup", this.on_up, true);
+			if (this.$scroll) this.$scroll.remove();
 		}
 
 		// ---- The bar above the table ----
@@ -772,16 +833,53 @@
 
 	function switch_view(page, standard) {
 		store.set(GENERAL, { standard });
-		if (page.datatable) page.datatable.destroy();
+		if (!standard) failed.delete(page.report_name);
+		rebuild(page);
+	}
+
+	function rebuild(page) {
+		try {
+			if (page.datatable) page.datatable.destroy();
+		} catch (e) {
+			// A table that failed may not close well; the new one takes its place.
+		}
 		page.datatable = null;
 		page.render_datatable();
+	}
+
+	/** The readable table, or null when it cannot be built here. */
+	function build(page, args) {
+		building = null;
+		try {
+			const table = new ReportTable(...args);
+			const layout = building;
+			// Frappe's table has no such step any more: it is its own table already.
+			if (layout) layout.check_drawn();
+			return table;
+		} catch (error) {
+			note_failure(page, error);
+			try {
+				if (building) building.destroy();
+				clear_bar(page);
+			} catch (e) {
+				// nothing left to clear
+			}
+			return null;
+		} finally {
+			building = null;
+		}
 	}
 
 	root.DataTable = new Proxy(Standard, {
 		construct(target, args, new_target) {
 			const page = page_of(args[0]);
 			if (!page) return Reflect.construct(target, args, new_target);
-			if (!wants_standard()) return new ReportTable(...args);
+			if (!wants_standard()) {
+				const table = failed.has(page.report_name) ? null : build(page, args);
+				if (table) return table;
+				clear_bar(page);
+				return Reflect.construct(target, args);
+			}
 			clear_bar(page).append('<span class="ee-space">', button(__("Readable table"), () => switch_view(page, false)));
 			return Reflect.construct(target, args);
 		},

@@ -46,6 +46,7 @@ bench --site <test site> run-tests --app erp_enhancements
 
 ```bash
 node apps/erp_enhancements/erp_enhancements/tests/js/test_report_view.js
+node apps/erp_enhancements/erp_enhancements/tests/js/test_report_fallback.js
 node apps/erp_enhancements/erp_enhancements/tests/js/test_calendar.js
 ```
 
