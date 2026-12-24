@@ -1484,3 +1484,6 @@
 "Amt","المبلغ",""
 "Jun","يونيو",""
 "Jul","يوليو",""
+"Dates","التواريخ",""
+"Right to Left Calendar","التقويم من اليمين إلى اليسار",""
+"For users whose language is Arabic: the calendar of every date field reads from the right, the first day of the week on the right. Times stay as they are, and other languages see no change. Reload the page after changing this.","لمن لغته العربية: تقويم كل حقول التاريخ يُقرأ من اليمين، وأول يوم في الأسبوع على اليمين. تبقى الأوقات كما هي، ولا يتغير شيء في اللغات الأخرى. أعد تحميل الصفحة بعد تغيير هذا الخيار.",""

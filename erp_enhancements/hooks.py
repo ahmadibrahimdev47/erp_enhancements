@@ -28,7 +28,11 @@ app_include_css = _versioned("/assets/erp_enhancements/css/erp_enhancements.css"
 
 # Readable report tables: extends the table class Frappe exposes for customizing (window.DataTable), and
 # only where ERP Enhancements Settings turns it on.
-app_include_js = _versioned("/assets/erp_enhancements/js/report_view.js")
+# The calendar right to left in Arabic: a mark for the style above, where the same settings leave it on.
+app_include_js = [
+	_versioned("/assets/erp_enhancements/js/report_view.js"),
+	_versioned("/assets/erp_enhancements/js/calendar.js"),
+]
 extend_bootinfo = "erp_enhancements.boot.extend_bootinfo"
 
 # Design rules (see README):

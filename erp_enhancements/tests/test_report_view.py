@@ -21,7 +21,7 @@ class TestScript(UnitTestCase):
 	def test_linked_with_the_hash_of_its_content(self):
 		with open(SCRIPT, "rb") as f:
 			version = hashlib.md5(f.read(), usedforsecurity=False).hexdigest()[:10]
-		self.assertEqual(hooks.app_include_js, f"/assets/erp_enhancements/js/report_view.js?v={version}")
+		self.assertIn(f"/assets/erp_enhancements/js/report_view.js?v={version}", hooks.app_include_js)
 
 	def test_every_text_is_translated(self):
 		with open(SCRIPT, encoding="utf-8") as f:
@@ -50,6 +50,6 @@ class TestSetting(IntegrationTestCase):
 		before = frappe.db.get_single_value(SETTINGS, "readable_report_tables")
 		self.addCleanup(frappe.db.set_single_value, SETTINGS, "readable_report_tables", before)
 		frappe.db.set_single_value(SETTINGS, "readable_report_tables", 0)
-		self.assertEqual(self.boot(), {"report_view": 0})
+		self.assertEqual(self.boot()["report_view"], 0)
 		frappe.db.set_single_value(SETTINGS, "readable_report_tables", 1)
-		self.assertEqual(self.boot(), {"report_view": 1})
+		self.assertEqual(self.boot()["report_view"], 1)

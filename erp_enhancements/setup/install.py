@@ -17,9 +17,20 @@ def after_app_install(app_name):
 
 
 def setup():
+	set_new_settings()
 	show_stock_row_expense_account()
 	add_accounting_summary_links()
 	sync_translations()
+
+
+def set_new_settings():
+	"""A setting that is on by default is on where it was never saved: Frappe gives a Single's new field no value
+	on a site that has the Single already. What a user turned off stays off."""
+	settings = "ERP Enhancements Settings"
+	saved = frappe.db.get_singles_dict(settings)
+	for df in frappe.get_meta(settings).fields:
+		if df.fieldtype == "Check" and cint(df.default) and df.fieldname not in saved:
+			frappe.db.set_single_value(settings, df.fieldname, 1)
 
 
 def sync_translations():

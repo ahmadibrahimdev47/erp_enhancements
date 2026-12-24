@@ -5,7 +5,9 @@
  "engine": "InnoDB",
  "field_order": [
   "reports_section",
-  "readable_report_tables"
+  "readable_report_tables",
+  "dates_section",
+  "rtl_calendar"
  ],
  "fields": [
   {
@@ -19,12 +21,24 @@
    "fieldname": "readable_report_tables",
    "fieldtype": "Check",
    "label": "Readable Report Tables"
+  },
+  {
+   "fieldname": "dates_section",
+   "fieldtype": "Section Break",
+   "label": "Dates"
+  },
+  {
+   "default": "1",
+   "description": "For users whose language is Arabic: the calendar of every date field reads from the right, the first day of the week on the right. Times stay as they are, and other languages see no change. Reload the page after changing this.",
+   "fieldname": "rtl_calendar",
+   "fieldtype": "Check",
+   "label": "Right to Left Calendar"
   }
  ],
  "index_web_pages_for_search": 0,
  "issingle": 1,
  "links": [],
- "modified": "2026-12-22 12:00:00.000000",
+ "modified": "2026-12-24 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "ERP Enhancements",
  "name": "ERP Enhancements Settings",

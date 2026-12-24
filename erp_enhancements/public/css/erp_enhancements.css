@@ -67,3 +67,15 @@ html[dir="rtl"] body > div[style*="left: -9999px"][style*="visibility: hidden"] 
 .ee-report-scroll > div { height: 1px; }
 .ee-report-scroll.ee-on { visibility: visible; }
 @media (max-width: 767.98px) { .ee-report-scroll { bottom: var(--desk-mobile-nav-height, 0); } }
+
+/* The calendar of the date fields right to left (public/js/calendar.js puts the mark: in Arabic, unless ERP
+   Enhancements Settings turns it off). Frappe keeps it left to right, so what its style says of the sides turns
+   round here; where the calendar opens does not change. */
+html[data-ee-calendar="rtl"] .datepicker { direction: rtl; }
+html[data-ee-calendar="rtl"] .datepicker--nav-action svg { transform: scaleX(-1); }
+html[data-ee-calendar="rtl"] .datepicker--nav-title i { margin-left: 0; margin-right: 5px; }
+html[data-ee-calendar="rtl"] .datepicker--cell.-range-from-:not(.-selected-) { border-radius: 0 4px 4px 0; }
+html[data-ee-calendar="rtl"] .datepicker--cell.-range-to-:not(.-selected-) { border-radius: 4px 0 0 4px; }
+html[data-ee-calendar="rtl"] .datepicker--cell.-range-from-.-range-to-:not(.-selected-) { border-radius: 4px; }
+/* The clock and its sliders: a time is written left to right. */
+html[data-ee-calendar="rtl"] .datepicker--time { direction: ltr; }
